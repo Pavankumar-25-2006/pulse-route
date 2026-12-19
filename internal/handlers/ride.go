@@ -22,7 +22,7 @@ func RequestRide(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{
+	c.JSON(http.StatusOK, gin.H{
 		"status":  "Accepted",
 		"message": "Ride Accepted",
 		"data": gin.H{
