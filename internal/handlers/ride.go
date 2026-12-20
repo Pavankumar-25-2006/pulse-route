@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -31,4 +32,59 @@ func RequestRide(c *gin.Context) {
 		},
 	})
 
+}
+
+
+func GetRide(c *gin.Context){
+	id:=c.Param("id")
+	
+	c.JSON(http.StatusOK, gin.H{
+		"status":"success",
+		"message":"Ride details retrieved",
+		"data":gin.H{
+			"id":id,
+		},
+		
+	})
+
+}
+
+func GetRides(c *gin.Context){
+	status:=c.DefaultQuery("status","ALL")
+	page:=c.DefaultQuery("page","1")
+	limit:=c.DefaultQuery("limit","10")
+
+	pagenum,err:=strconv.Atoi(page)
+	
+
+	if err!=nil || pagenum < 1 || pagenum>9999999 {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"status":"error",
+			"message":"Invalid Page Number",
+		})
+		return
+	}
+
+
+	limitnum,err:=strconv.Atoi(limit)
+	if err!=nil || limitnum<1 || limitnum >100 {
+		c.JSON(http.StatusBadRequest,gin.H{
+			"status":"error",
+			"message":"Invalid Limit Number",
+		})
+		return
+	}
+
+	offset:=(pagenum-1)*limitnum
+
+	c.JSON(http.StatusOK,gin.H{
+		"status":"success",
+		"message":"Rides retrieved",
+		"data":gin.H{
+			"filter":status,
+			"page":pagenum,
+			"limit":limitnum,
+			"offset":offset,
+		},
+	})
 }

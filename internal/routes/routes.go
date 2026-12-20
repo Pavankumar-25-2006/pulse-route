@@ -14,6 +14,8 @@ func SetupRoutes() *gin.Engine {
 	rides := api.Group("/rides")
 	{
 		rides.POST("", handlers.RequestRide)
+		rides.GET("/:id",handlers.GetRide)
+		rides.GET("",handlers.GetRides)
 	}
 	return router
 }
