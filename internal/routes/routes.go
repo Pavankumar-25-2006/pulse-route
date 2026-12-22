@@ -1,11 +1,12 @@
 package routes
 
 import (
-	"github.com/gin-gonic/gin"
 	"pulseroute/internal/handlers"
+
+	"github.com/gin-gonic/gin"
 )
 
-func SetupRoutes() *gin.Engine {
+func SetupRoutes(rideHandler *handlers.RideHandler) *gin.Engine {
 	router := gin.Default()
 	router.GET("/health", handlers.HealthCheck)
 	router.GET("/orderstatus", handlers.OrderAccept)
@@ -13,9 +14,9 @@ func SetupRoutes() *gin.Engine {
 
 	rides := api.Group("/rides")
 	{
-		rides.POST("", handlers.RequestRide)
-		rides.GET("/:id",handlers.GetRide)
-		rides.GET("",handlers.GetRides)
+		rides.POST("", rideHandler.RequestRide)
+		rides.GET("/:id", handlers.GetRide)
+		rides.GET("", handlers.GetRides)
 	}
 	return router
 }
